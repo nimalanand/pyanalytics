@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Program Administrator</h2>
+  <p>Upload initial or incremental CSV mappings. Expected columns:
+    giver_employee_id, giver_name, recipient_employee_id, recipient_name, recipient_function_name, feedback_giver_class.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="mapping_csv" accept=".csv">
+    <button type="submit">Upload CSV</button>
+  </form>
+  <h3>Program End Date (ISO format)</h3>
+  <form method="post">
+    <input name="program_end_date" placeholder="2026-12-31T23:59:59" value="{{ end_date }}">
+    <button type="submit">Update End Date</button>
+  </form>
+  <p>Givers: {{ stats.givers }}, Recipients: {{ stats.recipients }}, Mappings: {{ stats.mappings }}</p>
+  <p>Likert Submitted: {{ stats.likert_submitted }} | BWS Submitted: {{ stats.bws_submitted }}</p>
+  <p><a href="{{ url_for('export', kind='likert') }}">Download Likert Excel</a></p>
+  <p><a href="{{ url_for('export', kind='bws') }}">Download BWS Excel</a></p>
+</div>
+{% endblock %}

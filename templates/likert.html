@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Likert Feedback for {{ recipient }}</h2>
+  <p>Compared to leaders at similar levels, {{ recipient }}:</p>
+  <form method="post">
+    {% for code, text in statements.items() %}
+      <label>{{ loop.index }}. {{ text }}
+        <select name="{{ code }}" {% if submitted %}disabled{% endif %}>
+          <option value="">Select</option>
+          {% for i,label in [('1','Rarely'),('2','Sometimes'),('3','Often'),('4','Consistently')] %}
+          <option value="{{i}}" {% if ratings.get(code)|string == i %}selected{% endif %}>{{i}} - {{label}}</option>
+          {% endfor %}
+        </select>
+      </label>
+    {% endfor %}
+    {% if not submitted %}
+      <button name="action" value="save">Save Draft</button>
+      <button name="action" value="submit">Submit</button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

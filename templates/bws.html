@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>BWS Feedback for {{ recipient }} — Set {{ set_code }}</h2>
+  <p>Pick one <strong>Most (M)</strong> and one <strong>Least (L)</strong> descriptive statement in this set.</p>
+  <form method="post">
+    <table>
+      <tr><th>Code</th><th>Statement</th><th>Most</th><th>Least</th></tr>
+      {% for code,text in statements %}
+      <tr>
+        <td>{{ code }}</td><td>{{ text }}</td>
+        <td><input type="radio" name="most" value="{{ code }}" {% if existing.get(code)=='M' %}checked{% endif %} {% if submitted %}disabled{% endif %}></td>
+        <td><input type="radio" name="least" value="{{ code }}" {% if existing.get(code)=='L' %}checked{% endif %} {% if submitted %}disabled{% endif %}></td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div class="row">
+      {% for s in sets %}
+      <a class="tab {% if s==set_code %}active{% endif %}" href="{{ url_for('bws', recipient_id=recipient_id, set_code=s) }}">Set {{ s }}</a>
+      {% endfor %}
+    </div>
+    {% if not submitted %}
+      <button name="action" value="save">Save & Next</button>
+      <button name="action" value="submit">Submit Full BWS</button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}
