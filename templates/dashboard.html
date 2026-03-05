@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Welcome, {{ session.name }}</h2>
+  <p>How Leadership 360 works: complete Likert and BWS forms for any mapped leaders. Saved drafts can be resumed. Submitted forms are locked.</p>
+  <p>Contact: <a href="mailto:leadership-360@hcltech.com">leadership-360@hcltech.com</a></p>
+  {% if closed %}<p class="warn">Feedback window is currently closed.</p>{% endif %}
+</div>
+<div class="grid">
+  <div class="card">
+    <h3>Likert Method</h3>
+    {% for r in rels %}
+      <p><a href="{{ url_for('likert', recipient_id=r.recipient_emp_id) }}">{{ r.name }}</a> — {{ 'Submitted' if r.likert_submitted else 'Pending' }}</p>
+    {% else %}<p>No mapped recipients yet.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h3>BWS Method</h3>
+    {% for r in rels %}
+      <p><a href="{{ url_for('bws', recipient_id=r.recipient_emp_id, set_code='A') }}">{{ r.name }}</a> — {{ 'Submitted' if r.bws_submitted else 'Pending' }}</p>
+    {% else %}<p>No mapped recipients yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

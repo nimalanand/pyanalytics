@@ -1,0 +1,19 @@
+body {font-family: Arial, sans-serif; background:#f4f7fb; margin:0; color:#203040}
+header {display:flex; justify-content:space-between; align-items:center; background:#dfe8f5; padding:12px 20px}
+main {max-width:1000px; margin:20px auto; padding:0 12px}
+.card {background:white; border-radius:10px; padding:16px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.narrow {max-width:420px; margin:auto}
+label {display:block; margin:10px 0}
+input, select, button {padding:8px; margin-top:4px}
+button {background:#5f87c7; color:white; border:none; border-radius:6px; margin-right:8px}
+.grid {display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.flash {padding:10px; border-radius:6px; margin-bottom:10px}
+.flash.error {background:#ffdede}
+.flash.success {background:#ddf3de}
+.flash.info {background:#e8efff}
+.warn {color:#8a5500}
+.row {margin:10px 0}
+.tab {padding:6px 10px; background:#edf2fb; border-radius:6px; margin-right:6px; text-decoration:none}
+.tab.active {background:#cbdaf5}
+table {width:100%; border-collapse:collapse}
+th,td {border-bottom:1px solid #e4e4e4; padding:8px; text-align:left}

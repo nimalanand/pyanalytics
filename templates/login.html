@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card narrow">
+  <h2>Login</h2>
+  <form method="post">
+    <label>Employee ID<input name="emp_id" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="hint">Use Employee ID as password on first access.</p>
+</div>
+{% endblock %}
